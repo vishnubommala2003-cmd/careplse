@@ -1,0 +1,286 @@
+/* About Page Styles */
+.about-hero-section {
+  background-color: var(--color-white);
+  padding: 4.5rem 0 3.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.about-hero-container {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media (max-width: 992px) {
+  .about-hero-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.about-hero-title {
+  font-size: 2.75rem;
+  color: var(--color-dark-blue);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.about-hero-title span {
+  color: var(--color-primary-blue);
+}
+
+.about-hero-sub {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.about-hero-image-wrap {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.about-hero-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+/* Mission & Vision */
+.mission-vision-section {
+  background-color: var(--color-light-bg);
+}
+
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 4.5rem;
+}
+
+@media (max-width: 768px) {
+  .mission-vision-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mv-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-white);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.mv-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-light-blue);
+  color: var(--color-primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.vision-icon {
+  background-color: #E0E7FF;
+  color: #4F46E5;
+}
+
+.mv-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-dark-blue);
+}
+
+.mv-card p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Values & Nurses Section Centered Headings */
+.values-container .section-header-center,
+.about-nurses-section .section-header-center {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3.5rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.values-container .section-header-center .section-badge,
+.about-nurses-section .section-header-center .section-badge {
+  align-self: center;
+  margin-bottom: 0.85rem;
+}
+
+.values-container .section-header-center .section-title,
+.about-nurses-section .section-header-center .section-title {
+  text-align: center;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0.85rem;
+}
+
+.values-container .section-header-center .section-subtitle,
+.about-nurses-section .section-header-center .section-subtitle {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+}
+
+/* Values Grid */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.value-card {
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.val-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-light-blue);
+  color: var(--color-primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.value-card h4 {
+  font-size: 1.15rem;
+  color: var(--color-dark-blue);
+  margin-bottom: 0.5rem;
+}
+
+.value-card p {
+  font-size: 0.885rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Commitment Section */
+.commitment-section {
+  background-color: var(--color-white);
+}
+
+.commitment-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media (max-width: 992px) {
+  .commitment-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.commitment-lead {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.commitment-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.commit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.commit-check {
+  color: var(--color-primary-blue);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.commit-item strong {
+  color: var(--color-dark-blue);
+  font-size: 0.95rem;
+}
+
+.commit-item span {
+  color: var(--color-text-muted);
+  font-size: 0.925rem;
+}
+
+.commit-card-stack {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.commit-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.commitment-quote-box {
+  background-color: var(--color-dark-blue);
+  color: var(--color-white);
+  padding: 1.5rem;
+}
+
+.commitment-quote-box p {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+  color: #E2EEF5;
+}
+
+.commitment-quote-box span {
+  font-size: 0.8rem;
+  color: #63C2FF;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* About Nurses Section */
+.about-nurses-section {
+  background-color: var(--color-light-bg);
+}

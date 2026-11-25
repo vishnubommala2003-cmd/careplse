@@ -1,0 +1,233 @@
+import React, { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext';
+import { useNotification } from '../../../context/NotificationContext';
+import Button from '../../../components/Button/Button';
+import {
+  User,
+  Lock,
+  Eye,
+  EyeOff,
+  Activity,
+  ArrowLeft,
+  KeyRound,
+  ShieldCheck,
+  Stethoscope
+} from 'lucide-react';
+import './UserLogin.css';
+
+export function UserLogin() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+  const { addToast } = useNotification();
+
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [loginError, setLoginError] = useState('');
+
+  const validate = () => {
+    const errs = {};
+    if (!identifier.trim()) {
+      errs.identifier = 'Please enter your registered Email ID or Phone Number';
+    }
+    if (!password) {
+      errs.password = 'Password is required';
+    }
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    if (!validate()) return;
+
+    setLoading(true);
+    try {
+      const res = await login(identifier, password, rememberMe);
+      const user = res.user;
+      addToast(`Welcome back, ${user.name || user.fullName || 'User'}!`, 'success');
+
+      // Smart redirection based on role
+      if (user.role === 'admin') {
+        navigate('/admin/overview');
+      } else if (user.role === 'nurse') {
+        navigate('/nurse/overview');
+      } else {
+        const origin = location.state?.from?.pathname || '/profile';
+        navigate(origin, { replace: true });
+      }
+    } catch (err) {
+      setLoginError(err.message || 'Login failed. Please check credentials.');
+      addToast(err.message || 'Login failed', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAutofill = (type) => {
+    setLoginError('');
+    setErrors({});
+    if (type === 'patient') {
+      setIdentifier('user@carepulse.com');
+      setPassword('User@1234');
+    } else if (type === 'nurse') {
+      setIdentifier('nurse@carepulse.com');
+      setPassword('Nurse@1234');
+    } else if (type === 'admin') {
+      setIdentifier('admin@carepulse.com');
+      setPassword('Admin@1234');
+    }
+  };
+
+  return (
+    <div className="user-login-page">
+      <div className="user-login-container">
+        <Link to="/" className="back-link">
+          <ArrowLeft size={16} />
+          <span>Back to Public Website</span>
+        </Link>
+
+        <div className="login-card">
+          <div className="login-header">
+            <div className="login-logo-wrap">
+              <Activity size={26} className="logo-icon" />
+            </div>
+            <h2>Sign In to CarePulse</h2>
+            <p>Access your patient bookings, clinical dashboard, or nurse shift portal.</p>
+          </div>
+
+          {/* Quick Demo Access Bar */}
+          <div className="demo-accounts-pill-box">
+            <span className="demo-hint-title">
+              <KeyRound size={13} /> Quick One-Click Demo Logins:
+            </span>
+            <div className="demo-buttons-row">
+              <button
+                type="button"
+                className="demo-pill-btn btn-patient"
+                onClick={() => handleAutofill('patient')}
+                title="Fill Patient demo credentials"
+              >
+                <User size={13} /> Patient Login
+              </button>
+              <button
+                type="button"
+                className="demo-pill-btn btn-nurse"
+                onClick={() => handleAutofill('nurse')}
+                title="Fill Nurse demo credentials"
+              >
+                <Stethoscope size={13} /> Nurse Login
+              </button>
+              <button
+                type="button"
+                className="demo-pill-btn btn-admin"
+                onClick={() => handleAutofill('admin')}
+                title="Fill Admin demo credentials"
+              >
+                <ShieldCheck size={13} /> Admin
+              </button>
+            </div>
+          </div>
+
+          {loginError && (
+            <div className="login-error-alert" role="alert">
+              <span>{loginError}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="login-form" noValidate>
+            {/* Identifier: Email OR Phone */}
+            <div className="form-group">
+              <label htmlFor="loginIdentifier">Email ID or Phone Number</label>
+              <div className="input-wrap">
+                <User size={18} className="field-icon" />
+                <input
+                  type="text"
+                  id="loginIdentifier"
+                  placeholder="e.g. user@carepulse.com OR +91 98201 55667"
+                  value={identifier}
+                  onChange={(e) => {
+                    setIdentifier(e.target.value);
+                    if (errors.identifier) setErrors((prev) => ({ ...prev, identifier: '' }));
+                  }}
+                  className={`field-input ${errors.identifier ? 'field-error' : ''}`}
+                />
+              </div>
+              {errors.identifier && <span className="error-text">{errors.identifier}</span>}
+            </div>
+
+            {/* Password */}
+            <div className="form-group">
+              <div className="label-with-action">
+                <label htmlFor="loginPass">Password</label>
+                <span className="forgot-text">Forgot password?</span>
+              </div>
+              <div className="input-wrap">
+                <Lock size={18} className="field-icon" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  id="loginPass"
+                  placeholder="••••••••••••"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (errors.password) setErrors((prev) => ({ ...prev, password: '' }));
+                  }}
+                  className={`field-input ${errors.password ? 'field-error' : ''}`}
+                />
+                <button
+                  type="button"
+                  className="eye-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label="Toggle password visibility"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              {errors.password && <span className="error-text">{errors.password}</span>}
+            </div>
+
+            {/* Remember Me */}
+            <div className="remember-row">
+              <label className="remember-label">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="remember-checkbox"
+                />
+                <span>Remember me on this browser</span>
+              </label>
+            </div>
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              fullWidth
+              loading={loading}
+              className="submit-btn"
+            >
+              Sign In to Account
+            </Button>
+          </form>
+
+          <div className="login-footer">
+            <span>Don't have an account yet?</span>
+            <Link to="/register" className="register-link">
+              Register now &rarr;
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default UserLogin;

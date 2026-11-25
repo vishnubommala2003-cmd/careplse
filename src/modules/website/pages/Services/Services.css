@@ -1,0 +1,223 @@
+/* Services Page Styles */
+.services-hero-section {
+  background: linear-gradient(135deg, var(--color-dark-blue) 0%, #174872 100%);
+  color: var(--color-white);
+  padding: 4.5rem 0 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-hero-content {
+  max-width: 800px;
+}
+
+.services-hero-title {
+  font-size: 2.75rem;
+  color: var(--color-white);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.services-hero-sub {
+  font-size: 1.1rem;
+  color: #D1E5F7;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.services-hero-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background-color: rgba(223, 243, 255, 0.15);
+  border: 1px solid rgba(223, 243, 255, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--color-light-blue);
+}
+
+/* Filter & Search Bar */
+.services-filter-section {
+  background-color: var(--color-light-bg);
+  padding: 3.5rem 0 5rem;
+}
+
+.filter-controls-card {
+  background-color: var(--color-white);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.category-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cat-pill {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--color-light-bg);
+  color: var(--color-text-main);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.cat-pill:hover {
+  background-color: var(--color-light-blue);
+  color: var(--color-dark-blue);
+  border-color: rgba(41, 152, 216, 0.4);
+}
+
+.cat-pill-active {
+  background-color: var(--color-primary-blue) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-primary-blue) !important;
+  box-shadow: 0 2px 8px rgba(41, 152, 216, 0.3);
+}
+
+.search-box-wrap {
+  position: relative;
+  min-width: 280px;
+}
+
+@media (max-width: 600px) {
+  .search-box-wrap {
+    width: 100%;
+  }
+}
+
+.search-box-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}
+
+.search-box-input {
+  width: 100%;
+  padding: 0.55rem 2rem 0.55rem 2.35rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.search-box-input:focus {
+  outline: none;
+  border-color: var(--color-primary-blue);
+  box-shadow: 0 0 0 3px rgba(41, 152, 216, 0.15);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.services-count-bar {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.all-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+@media (max-width: 1024px) {
+  .all-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .all-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.no-services-found {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-color);
+}
+
+.no-found-icon {
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+}
+
+.no-services-found h3 {
+  font-size: 1.25rem;
+  color: var(--color-dark-blue);
+  margin-bottom: 0.5rem;
+}
+
+.no-services-found p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Consultation Banner */
+.services-consult-banner {
+  background-color: var(--color-white);
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.consult-box {
+  background-color: var(--color-light-blue);
+  border: 1px solid rgba(41, 152, 216, 0.35);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.consult-text h3 {
+  font-size: 1.5rem;
+  color: var(--color-dark-blue);
+  margin-bottom: 0.5rem;
+}
+
+.consult-text p {
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  margin: 0;
+  max-width: 620px;
+}

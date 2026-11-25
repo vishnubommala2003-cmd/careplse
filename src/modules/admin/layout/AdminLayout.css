@@ -1,0 +1,46 @@
+/* Admin Layout Styles */
+.admin-app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-light-bg);
+}
+
+.admin-main-wrapper {
+  flex-grow: 1;
+  margin-left: var(--admin-sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--transition-normal);
+  width: calc(100% - var(--admin-sidebar-width));
+}
+
+.layout-sidebar-collapsed .admin-main-wrapper {
+  margin-left: var(--admin-sidebar-collapsed-width);
+  width: calc(100% - var(--admin-sidebar-collapsed-width));
+}
+
+.admin-page-content {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 992px) {
+  .admin-main-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .admin-page-content {
+    padding: 1.25rem;
+  }
+
+  .admin-mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(18, 59, 93, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 95;
+  }
+}
