@@ -88,14 +88,14 @@
 .cat-pill:hover {
   background-color: var(--color-light-blue);
   color: var(--color-dark-blue);
-  border-color: rgba(41, 152, 216, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
 }
 
 .cat-pill-active {
   background-color: var(--color-primary-blue) !important;
   color: var(--color-white) !important;
   border-color: var(--color-primary-blue) !important;
-  box-shadow: 0 2px 8px rgba(41, 152, 216, 0.3);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
 .search-box-wrap {
@@ -129,7 +129,7 @@
 .search-box-input:focus {
   outline: none;
   border-color: var(--color-primary-blue);
-  box-shadow: 0 0 0 3px rgba(41, 152, 216, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .clear-search-btn {
@@ -199,7 +199,7 @@
 
 .consult-box {
   background-color: var(--color-light-blue);
-  border: 1px solid rgba(41, 152, 216, 0.35);
+  border: 1px solid rgba(37, 99, 235, 0.35);
   border-radius: var(--radius-xl);
   padding: 2.5rem 3rem;
   display: flex;

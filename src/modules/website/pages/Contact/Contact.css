@@ -21,7 +21,7 @@
   width: 480px;
   height: 480px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(41, 152, 216, 0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -70,7 +70,7 @@
 .contact-info-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
-  border-color: rgba(41, 152, 216, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
 }
 
 .card-top-icon-box {
@@ -293,21 +293,21 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, var(--color-primary-blue), #1e83bc);
+  background: linear-gradient(135deg, var(--color-primary-blue), #1D4ED8);
   color: var(--color-white) !important;
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 700;
   border-radius: var(--radius-full);
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(41, 152, 216, 0.3);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
   transition: all var(--transition-normal);
   white-space: nowrap;
 }
 
 .map-directions-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(41, 152, 216, 0.42);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42);
   filter: brightness(1.05);
 }
 

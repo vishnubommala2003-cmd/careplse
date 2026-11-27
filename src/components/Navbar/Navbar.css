@@ -76,11 +76,11 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-primary-blue), #1e83bc);
+  background: linear-gradient(135deg, var(--color-primary-blue), #1D4ED8);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(41, 152, 216, 0.3);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
 }
 
 .logo-svg {
@@ -168,21 +168,21 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1.15rem;
-  background: linear-gradient(135deg, var(--color-primary-blue), #1e83bc);
+  background: linear-gradient(135deg, var(--color-primary-blue), #1D4ED8);
   color: var(--color-white) !important;
   font-family: var(--font-heading);
   font-size: 0.875rem;
   font-weight: 700;
   border-radius: var(--radius-full);
   text-decoration: none;
-  box-shadow: 0 3px 10px rgba(41, 152, 216, 0.28);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
   transition: all var(--transition-normal);
   white-space: nowrap;
 }
 
 .nav-cta-book-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(41, 152, 216, 0.4);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
   filter: brightness(1.05);
 }
 
@@ -224,7 +224,7 @@
 
 .nav-profile-trigger:hover {
   background-color: var(--color-light-blue);
-  border-color: rgba(41, 152, 216, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
 }
 
 .nav-avatar-img {
@@ -413,14 +413,14 @@
     gap: 0.5rem;
     width: 100%;
     padding: 0.75rem 1rem;
-    background: linear-gradient(135deg, var(--color-primary-blue), #1e83bc);
+    background: linear-gradient(135deg, var(--color-primary-blue), #1D4ED8);
     color: var(--color-white) !important;
     font-family: var(--font-heading);
     font-size: 0.95rem;
     font-weight: 700;
     border-radius: var(--radius-md);
     text-decoration: none;
-    box-shadow: 0 4px 12px rgba(41, 152, 216, 0.35);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
   }
 
   .mobile-cta-book-btn:hover,

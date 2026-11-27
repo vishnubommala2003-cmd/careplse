@@ -82,7 +82,7 @@
 .step-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(41, 152, 216, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
 }
 
 .step-header {
